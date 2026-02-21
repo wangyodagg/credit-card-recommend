@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>刷卡推薦神器</title>
+
+    <!-- PWA Settings -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <meta name="theme-color" content="#6366f1">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>刷卡推薦神器</h1>
+                <p>告訴我們你要去哪裡，幫你找出最高回饋</p>
+            </div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="例如：全聯、7-11、蝦皮...">
+            </div>
+
+            <div class="quick-tags">
+                <span class="tag" data-category="網購">📦 網購</span>
+                <span class="tag" data-category="外送">🛵 外送</span>
+                <span class="tag" data-category="影音">🍿 影音</span>
+                <span class="tag" data-category="國外">✈️ 國外</span>
+                <span class="tag" data-category="星巴克">☕ 星巴克</span>
+            </div>
+
+            <!-- v0.3: 快速設定面板 (個人化條件) -->
+            <div class="quick-settings">
+                <div class="setting-item">
+                    <label for="paymentMethod"><i class="fa-solid fa-wallet"></i> 支付：</label>
+                    <select id="paymentMethod">
+                        <option value="any">不限 / 實體刷卡</option>
+                        <option value="linepay">LINE Pay</option>
+                        <option value="jkopay">街口支付</option>
+                        <option value="applepay">Apple Pay / Google Pay</option>
+                    </select>
+                </div>
+                <div class="setting-item checkbox-item">
+                    <input type="checkbox" id="autoDeduct" checked>
+                    <label for="autoDeduct">已設定信用卡自動扣繳</label>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="results-header">
+                <h2 id="resultTitle">為您推薦</h2>
+            </div>
+
+            <div id="cardsContainer" class="cards-container">
+                <!-- 卡片列表將由 JavaScript 動態生成 -->
+            </div>
+
+            <div id="emptyState" class="empty-state hidden">
+                <i class="fa-solid fa-credit-card"></i>
+                <p>找不到符合的回饋資訊，請嘗試其他關鍵字</p>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(registration => {
+                    console.log('ServiceWorker registration successful');
+                }).catch(err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>

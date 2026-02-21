@@ -1,0 +1,21 @@
+{
+  "name": "刷卡神器",
+  "short_name": "刷卡神器",
+  "description": "找出您的信用卡在各大通路的最高回饋",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
